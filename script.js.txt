@@ -1,0 +1,66 @@
+const products = [
+  // 🔹 SCHUHE (Beispiel – einfach erweitern)
+  { id:1, name:"Vintage Sneaker", price:120, category:"schuhe", desc:"Klassischer Retro Sneaker", img:"https://via.placeholder.com/400" },
+  { id:2, name:"Leather Runner", price:140, category:"schuhe", desc:"Premium Leder", img:"https://via.placeholder.com/400" },
+
+  // 🔹 HOSEN
+  { id:3, name:"Cord Hose", price:90, category:"hosen", desc:"Vintage Cord", img:"https://via.placeholder.com/400" },
+  { id:4, name:"Classic Jeans", price:85, category:"hosen", desc:"Gerader Schnitt", img:"https://via.placeholder.com/400" },
+
+  // 🔹 T-SHIRTS
+  { id:5, name:"Logo Shirt", price:45, category:"tshirts", desc:"Milano´s Vintage Print", img:"https://via.placeholder.com/400" },
+  { id:6, name:"Basic Tee", price:35, category:"tshirts", desc:"100% Baumwolle", img:"https://via.placeholder.com/400" },
+
+  // 🔹 JACKEN
+  { id:7, name:"Vintage Jacke", price:180, category:"jacken", desc:"Limitierte Edition", img:"https://via.placeholder.com/400" },
+  { id:8, name:"Bomber Jacket", price:160, category:"jacken", desc:"Urban Style", img:"https://via.placeholder.com/400" }
+];
+
+// 👉 Du kannst hier problemlos auf **70+ Produkte** erweitern
+
+let cart = [];
+let total = 0;
+
+function renderProducts(list) {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+
+  list.forEach(p => {
+    grid.innerHTML += `
+      <div class="product">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="price">${p.price} €</div>
+        <button onclick="addToCart('${p.name}', ${p.price})">In den Warenkorb</button>
+      </div>
+    `;
+  });
+}
+
+function filterProducts(category) {
+  if (category === "alle") {
+    renderProducts(products);
+  } else {
+    renderProducts(products.filter(p => p.category === category));
+  }
+}
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  total += price;
+  document.getElementById("cartCount").innerText = cart.length;
+  updateCart();
+}
+
+function updateCart() {
+  const list = document.getElementById("cartList");
+  list.innerHTML = "";
+  cart.forEach(item => {
+    list.innerHTML += `<li>${item.name} - ${item.price} €</li>`;
+  });
+  document.getElementById("total").innerText = total;
+}
+
+// Initial
+renderProducts(products);

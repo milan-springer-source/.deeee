@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Milano´s Vintage</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">Milano´s Vintage</div>
+  <nav>
+    <button onclick="filterProducts('alle')">Alle</button>
+    <button onclick="filterProducts('schuhe')">Schuhe</button>
+    <button onclick="filterProducts('hosen')">Hosen</button>
+    <button onclick="filterProducts('tshirts')">T-Shirts</button>
+    <button onclick="filterProducts('jacken')">Jacken</button>
+  </nav>
+  <div class="cart-icon">🛒 <span id="cartCount">0</span></div>
+</header>
+
+<section class="hero">
+  <h1>Vintage Streetwear mit Stil</h1>
+  <p>Handverlesen. Zeitlos. Milano.</p>
+</section>
+
+<main class="container">
+  <section id="productGrid" class="products"></section>
+
+  <section class="cart">
+    <h2>Warenkorb</h2>
+    <ul id="cartList"></ul>
+    <p class="total">Gesamt: <span id="total">0</span> €</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Service</h4>
+      <p>Kontakt</p>
+      <p>Versand</p>
+      <p>Retouren</p>
+    </div>
+    <div>
+      <h4>Rechtliches</h4>
+      <p>AGB</p>
+      <p>Datenschutz</p>
+      <p>Impressum</p>
+    </div>
+    <div>
+      <p>© Milano´s Vintage<br>Demo-Shop – keine echten Verkäufe</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
